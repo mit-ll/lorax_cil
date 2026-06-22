@@ -41,7 +41,7 @@ from torchvision.transforms import functional as Fv
 
 try:
     interpolation = Fv.InterpolationMode.BICUBIC
-except:
+except Exception:
     interpolation = 3
 
 from typing import List, Tuple, Union

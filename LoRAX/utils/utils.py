@@ -282,9 +282,11 @@ def load_first_task_model(model_without_ddp, loss_scaler, task_id, args):
     if not strict:
         for i in range(1, 6):
             k = f"head.fcs.{i}.weight"
-            if k in model_ckpt: del model_ckpt[k]
+            if k in model_ckpt:
+                del model_ckpt[k]
             k = f"head.fcs.{i}.bias"
-            if k in model_ckpt: del model_ckpt[k]
+            if k in model_ckpt:
+                del model_ckpt[k]
     model_without_ddp.load_state_dict(model_ckpt, strict=strict)
     if not args.eval and 'optimizer' in checkpoint and 'lr_scheduler' in checkpoint and 'epoch' in checkpoint:
         #optimizer.load_state_dict(checkpoint['optimizer'])
@@ -295,7 +297,7 @@ def load_first_task_model(model_without_ddp, loss_scaler, task_id, args):
         if 'scaler' in checkpoint:
             try:
                 loss_scaler.load_state_dict(checkpoint['scaler'])
-            except:
+            except Exception:
                 warnings.warn("Could not reload loss scaler, probably because of amp/noamp mismatch")
 
 

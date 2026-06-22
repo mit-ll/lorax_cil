@@ -25,15 +25,11 @@ DyTox repository: https://github.com/arthurdouillard/dytox
 }
 """ 
 
-import logging
 import math
-from collections import Counter
 
-import numpy as np
 import torch
 import torch.distributed as dist
 import utils.utils as utils
-from torch.utils.data import Sampler
 
 
 class RASampler(torch.utils.data.Sampler):
