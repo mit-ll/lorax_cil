@@ -204,7 +204,7 @@ def get_args_parser():
     parser.add_argument('--save-every-epoch', default=None, type=int)
 
     parser.add_argument('--validation', default=0.0, type=float,
-                        help='Use % of the training set as val, replacing the test.')
+                        help='Use %% of the training set as val, replacing the test.')
 
     # ganfake task
     parser.add_argument('--task-name', default=None, type=str, nargs='+', help='Task name.')
