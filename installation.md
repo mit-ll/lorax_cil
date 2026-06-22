@@ -1,23 +1,21 @@
 # Installation
 
-1. Set up your conda environment lorax_cil with Python version 3.8.17
-```
-conda create --name lorax_cil python==3.8.17
-```
+This project uses [uv](https://docs.astral.sh/uv/) to manage its Python
+environment and dependencies. Install uv first (see the
+[uv installation guide](https://docs.astral.sh/uv/getting-started/installation/)).
 
-2. Activate your conda environment
-```
-conda activate lorax_cil
-```
+1. Sync the environment. This automatically provisions Python 3.12, resolves
+   every dependency from the locked versions in `uv.lock`, and installs the
+   pinned `timm` build (the PyTorch Image Models commit `b87d98b`) directly from
+   git — no separate install step is required.
+   ```
+   uv sync
+   ```
 
-3. Use pip to install required packages (listed in requirements.txt)
-```
-pip install -r requirements.txt
-```
+2. Run any command inside the environment with `uv run`, for example:
+   ```
+   uv run python LoRAX/main_lorax.py --help
+   ```
 
-4. Use pip to install the PyTorch Image Model at commit b87d98b
-```
- pip install git+https://github.com/huggingface/pytorch-image-models.git@b87d98b
-```
-
-You're ready to go!
+You're ready to go! See the [README](README.md) for the full training and
+evaluation commands.

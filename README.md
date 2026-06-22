@@ -27,7 +27,7 @@ cd LoRAX
 
 for scenario in long easy hard
 do
-    torchrun main_lorax.py \
+    uv run torchrun main_lorax.py \
     --options "./configs/data/ganfake_"$scenario".yaml" \
     "./configs/data/ganfake_"$scenario"_order.yaml" \
     ./configs/model/ganfake_convit_lorax.yaml \

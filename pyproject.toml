@@ -1,0 +1,34 @@
+[project]
+name = "lorax-cil"
+version = "0.1.0"
+description = "LoRAX (LoRA eXpandable Networks for Continual Synthetic Image Attribution)"
+readme = "README.md"
+requires-python = "==3.12.*"
+license = { text = "MIT" }
+dependencies = [
+    "torch==2.3.0",
+    "torchvision==0.18.0",
+    "timm",
+    "peft==0.9.0",
+    "transformers==4.41.2",
+    "continuum==1.2.7",
+    "scikit-learn>=1.3.1",
+    "numpy>=1.26,<2",
+    "pandas>=2.0",
+    "matplotlib>=3.8",
+    "PyYAML>=6.0.1",
+]
+
+[tool.uv]
+package = false
+
+# `continuum` pulls in HuggingFace `datasets` (>=1.6.0, unbounded). Resolving
+# `fsspec` to its newest release otherwise forces `datasets` back to 2.14.4,
+# which calls `pyarrow.PyExtensionType` — removed in pyarrow 17. Constraining
+# `datasets` to the 2.x line at >=2.21 (the first release to drop that symbol)
+# both fixes the pyarrow incompatibility and pins `fsspec` to a compatible
+# version, while staying close to the project's original `datasets==2.19.2`.
+constraint-dependencies = ["datasets>=2.21,<3"]
+
+[tool.uv.sources]
+timm = { git = "https://github.com/huggingface/pytorch-image-models.git", rev = "b87d98b" }
