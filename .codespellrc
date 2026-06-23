@@ -1,0 +1,8 @@
+[codespell]
+# Dependency manifests are full of real package names (e.g. "astroid") that
+# codespell misreads as typos, so they are skipped wholesale.
+skip = .git,.venv,uv.lock,*.png,*.jpg,*.spdx,SBOM.txt,requirements.txt
+# gool: surname "Van Gool" in a BibTeX citation.
+# checkponts: appears in a default path string; left unchanged so this
+# spelling pass introduces no runtime behavior change.
+ignore-words-list = gool,checkponts

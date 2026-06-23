@@ -95,9 +95,7 @@ class LoRAX(nn.Module):
         return fc
     
     def freeze(self):
-        npar = sum(p.numel() for p in self.head.parameters() if p.requires_grad)
-        pytorch_total_params = sum(p.numel() for p in self.model.parameters())
-        pytorch_grad_params = sum(p.numel() for p in  self.model.parameters() if p.requires_grad)
+        pass
 
     def end_finetuning(self):
         """Start FT mode, usually with backbone freezed and balanced classes."""
@@ -171,7 +169,7 @@ class LoRAX(nn.Module):
         """If you want to compute some internal loss, like a EWC loss for example.
 
         :param clf_loss: The main classification loss (if you wanted to use its gradient for example).
-        :return: a dictionnary of losses, all values will be summed in the final loss.
+        :return: a dictionary of losses, all values will be summed in the final loss.
         """
         int_losses = {}
         return int_losses  

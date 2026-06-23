@@ -4,11 +4,9 @@ Subject to FAR 52.227-11 – Patent Rights – Ownership by the Contractor (May 
 SPDX-License-Identifier: MIT
 """
 import json
-import matplotlib
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import sklearn
 import yaml
 
 

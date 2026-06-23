@@ -63,7 +63,8 @@ def train_one_epoch(model: torch.nn.Module, criterion: torch.nn.Module,
     header = 'Task: [{}] Epoch: [{}]'.format(task_id, epoch)
     print_freq = 20
     if len(data_loader)==0:
-        import pdb;pdb.set_trace()
+        import pdb
+        pdb.set_trace()
 
     all_targets = []
     for batch_index, (samples, targets, _) in enumerate(metric_logger.log_every(data_loader, print_freq, header)):
@@ -299,7 +300,7 @@ def accuracy_per_task(logger):
 
 def indexes_task_outputs(logits, targets, increment_per_task):
     if increment_per_task[0] != increment_per_task[1]:
-        raise NotImplementedError(f'Not supported yet for non equal task size')
+        raise NotImplementedError('Not supported yet for non equal task size')
 
     inc = increment_per_task[0]
     indexes = torch.zeros(len(logits), inc).long()

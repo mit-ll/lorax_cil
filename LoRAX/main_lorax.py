@@ -35,7 +35,6 @@ import copy
 import datetime
 import json
 import os
-import statistics
 import time
 import warnings
 from pathlib import Path
@@ -124,7 +123,7 @@ def main(args):
         long_log_path = os.path.join(args.output_dir, f"long_logs_{args.trial_id}.json")
 
         if utils.is_main_process():
-            os.system("echo '\ek{}\e\\'".format(args.name))
+            os.system("echo '\\ek{}\\e\\'".format(args.name))
             os.makedirs(args.output_dir, exist_ok=True)
             with open(os.path.join(args.output_dir, f"config_{args.trial_id}.json"), 'w+') as f:
                 config = vars(args)
@@ -151,14 +150,14 @@ def main(args):
     loss_scaler = scaler.ContinualScaler(args.no_amp)
     criterion = torch.nn.CrossEntropyLoss()#get_criterion(args)
 
-    # ----------- exemplars / rehersal memory
+    # ----------- exemplars / rehearsal memory
     if args.memory_size > 0:
-        print('using rehersal memory')
+        print('using rehearsal memory')
         memory = Memory(
             args.memory_size, scenario_train.nb_classes, args.rehearsal, args.fixed_memory
         )
     else:
-        print('no rehersal memory ')
+        print('no rehearsal memory ')
         memory = None
 
     # ----------- class increment per task
@@ -199,7 +198,7 @@ def main(args):
 
     for task_id, dataset_train in enumerate(scenario_train):
         if args.max_task == task_id:
-            print(f"Stop training because of max task")
+            print("Stop training because of max task")
             break
         print(f"Starting task id {task_id}/{len(scenario_train) - 1}")
 
@@ -242,7 +241,7 @@ def main(args):
             if args.head_div:
                 model_without_ddp.reset_div_head(one_real=False)
         else:
-            # hardcoded for 2 tasks for inital task
+            # hardcoded for 2 tasks for initial task
             model_without_ddp.reset_classifier(2)
 
         model_without_ddp.to(device)
@@ -425,15 +424,15 @@ def main(args):
     #print(f"Average Incremental Accuracy: {statistics.mean(accuracy_list)}")
 
 
-    print(f"+---------------------Final Accuracy-------------------------+")
+    print("+---------------------Final Accuracy-------------------------+")
     from continual.engine import evaluate
     for task_id, dataset_train in enumerate(scenario_train):
         dataset_val = scenario_val[task_id]
         loader_train, loader_val = factory.get_loaders(dataset_train, dataset_val, args)
         print(str(task_id))
         print("num images: " + str(len(loader_val.dataset)))
-        test_stats = evaluate(loader_val, model, device, logger, ONE_REAL)
-    print(f"+------------------------------------------------------------+")
+        evaluate(loader_val, model, device, logger, ONE_REAL)
+    print("+------------------------------------------------------------+")
 
 
     print("-EXPORTING ACCURACY MATRIX TABLE----------------------------------")
@@ -460,7 +459,7 @@ def load_options(args, options):
             new_opts = yaml.safe_load(f)
         for k, v in new_opts.items():
             if k not in varargs:
-                raise ValueError(f'Option {k}={v} doesnt exist!')
+                raise ValueError(f'Option {k}={v} does not exist!')
         varargs.update(new_opts)
         name.append(o.split("/")[-1].replace('.yaml', ''))
 

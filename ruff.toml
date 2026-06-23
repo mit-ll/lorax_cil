@@ -1,0 +1,9 @@
+target-version = "py312"
+line-length = 120
+
+[lint]
+# Curated, high-signal rule set. `E402` (module-import-not-at-top-of-file) is
+# intentionally excluded: the training entrypoints import after license
+# headers and sys.path setup. Whitespace rules are omitted to avoid noisy
+# churn on the existing research code.
+select = ["E7", "E9", "F", "W605"]
